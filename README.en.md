@@ -4,6 +4,12 @@
 
 A collection of Java SQL-processing snippets about matching, merging, and updating in-memory records in a relational database.
 
+## Example: inspect generated SQL without database writes
+
+function1.java contains invented List<HashMap> data and illustrates expressing several records in a MERGE statement and printing the outcome; it is not a database client. Open the file and follow sample data → source SQL fragments → MERGE construction → System.out.println. Do not submit the printed SQL to a production database.
+
+function3.java illustrates a different approach with an existing JDBC Connection: update a matching row or insert if no match exists. It is a fragment awaiting integration, without a standalone main class, complete concurrency guarantees, or database schema. Confirm dialect, constraints, transactions and parameterized writes in your own test database first. There is no dependable one-click run script here; no database was tested.
+
 ## Contents
 
 - [function1.java](function1.java): demonstration class that constructs a MERGE statement from sample list data.
